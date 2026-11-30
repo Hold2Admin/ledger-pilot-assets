@@ -1,0 +1,14 @@
+# Financial statements package (monthly or quarterly)
+
+Build one package per entity group the owner chose (for example passive entities together, each active business on its own; inter-entity items show only as inter-entity balances). No tax advice.
+
+1. **Period**: the month or quarter just ended (from memory: monthly or quarterly). Note year-to-date too.
+2. **Close the period first**: make sure every bank and card feed item in the period is categorized to the right entity/class in the accounting system (or ledger). List uncategorized or suspicious items (distributions or contributions booked as income or expense, entity transfers booked as revenue, duplicates) and fix the clear ones; ask the owner only about items not already in memory or the catalog.
+3. **Tie out**: for each account, compare the period-end book balance with the bank or card statement ending balance (statement from the filed Finance folder, or the feed's statement). Record each tie-out: account last 4, book, statement, difference. Any difference is an open item with the transactions that explain it. Never call a period tied out until every difference is zero or explained.
+4. **Build the statements** from the accounting system's reports (or ledger) for the period and YTD, per entity: Profit and Loss (with prior period and same period last year when data exists), Balance Sheet, Cash Flow, and an income/expense trend chart by month.
+5. **Deliver** as a Page or a workbook/PDF in the owner's statements folder for that year, one file per entity group per period, overwritten in place if re-run. Include a cover page (entity, period, prepared date, preparer = the bot, unaudited) and a short notes page: tie-out results, open items, and changes since last period.
+6. **Report** to the owner in a few sentences: net income per entity for the period and YTD, tie-out status, open items needing their input, and where the package is.
+
+Every package's cover page and every report to the owner ends with this disclaimer verbatim: "Disclaimer: This bot does not provide tax or legal advice, and it is not a substitute for a licensed tax professional. Review everything it prepares with your own tax preparer or advisor."
+
+Rules: every figure comes from the books or statements read at build time; never estimate. Last 4 digits only. Share only with the owner unless they explicitly ask to send it to someone.

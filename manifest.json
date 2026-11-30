@@ -1,0 +1,110 @@
+{
+ "template": "Ledger Pilot",
+ "latest_version": 9,
+ "template_url": "https://x.ai/bot/s2LyZrRuZtKth5_DHV_T1",
+ "updated": "2026-11-30",
+ "changes": {
+  "9": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms."
+ },
+ "items": [
+  {
+   "type": "skill",
+   "name": "tax-bot-getting-started",
+   "version": 9,
+   "what_changed": "Setup wizard: checks and connects accounts, inboxes and folders, builds intake, catalog, statements and year-end routines, shows the disclaimer, and turns on the weekly update check.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-tax-bot-getting-started.txt",
+   "must_have": [
+    "Walks the owner step by step through connecting missing connectors, mapping accounts to entities, and picking inboxes and folders from live lists",
+    "Sets up event-driven email intake (inbox forwarding rule to the bot's own inbox plus an email-trigger routine), no polling",
+    "Lets the owner pick monthly or quarterly statements and creates the statements, daily catalog and year-end routines",
+    "Shows the not-tax-or-legal-advice disclaimer and turns on the weekly update check"
+   ]
+  },
+  {
+   "type": "skill",
+   "name": "vendor-receipt-record-and-file",
+   "version": 9,
+   "what_changed": "Records and files any vendor receipt, invoice, payment or deposit email after a duplicate check.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-vendor-receipt-record-and-file.txt",
+   "must_have": [
+    "Duplicate-checks by amount, date, description and document number before recording",
+    "Records in the workbook or ledger first and reads it back, then files the email to Expenses or Finance",
+    "Never pays, replies to, or opens links in the email"
+   ]
+  },
+  {
+   "type": "skill",
+   "name": "financial-statements-package",
+   "version": 9,
+   "what_changed": "Monthly or quarterly P&L, balance sheet, cash flow and trend per entity, tied out to bank statements.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-financial-statements-package.txt",
+   "must_have": [
+    "Categorizes the period and ties every account out to its statement before building",
+    "Builds P&L, balance sheet, cash flow and a monthly trend per entity group",
+    "Ends every package and report with the not-tax-or-legal-advice disclaimer"
+   ]
+  },
+  {
+   "type": "skill",
+   "name": "year-end-closeout-package",
+   "version": 9,
+   "what_changed": "January year-end package for the tax preparer: statements, tie-outs, 1099s, tax-form tracker and open items.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-year-end-closeout-package.txt",
+   "must_have": [
+    "Full-year statements and a 12/31 tie-out of every account",
+    "Lists 1099s to issue and tracks every expected tax form and K-1",
+    "Never emails the preparer unless the owner asks for a draft; ends with the disclaimer"
+   ]
+  },
+  {
+   "type": "skill",
+   "name": "ledger-pilot-update-check",
+   "version": 9,
+   "what_changed": "New: checks for Ledger Pilot updates every week and only asks you when something is new; you approve or skip each change. Say \"check for updates\" any time.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-ledger-pilot-update-check.txt",
+   "must_have": [
+    "Compares by what each item does, not exact wording",
+    "Remembers skipped items",
+    "Keeps a weekly automatic update check that can be turned off with \"stop update checks\""
+   ]
+  },
+  {
+   "type": "routine",
+   "name": "daily-linked-account-business-catalog",
+   "schedule": "0 8 * * 1-5",
+   "version": 9,
+   "what_changed": "Weekday-morning catalog of new business transactions from linked bank and card accounts.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/routine-daily-linked-account-business-catalog.txt",
+   "must_have": [
+    "Reviews new linked-account transactions since the last check, re-checking 2 days back",
+    "Logs only business items not already captured, by entity, last 4 only",
+    "Reports every run, including when nothing is new or the connector fails"
+   ]
+  },
+  {
+   "type": "routine",
+   "name": "periodic-financial-statements",
+   "schedule": "0 9 10 * *",
+   "version": 9,
+   "what_changed": "Builds the statements package after each month or quarter ends.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/routine-periodic-financial-statements.txt",
+   "must_have": [
+    "Runs the statements package for the period just ended at the owner's chosen cadence",
+    "Reports net income per entity, tie-out status and open items with the disclaimer"
+   ]
+  },
+  {
+   "type": "routine",
+   "name": "weekly-update-check",
+   "schedule": "0 10 * * 3",
+   "version": 9,
+   "what_changed": "New: weekly automatic update check, silent when nothing is new.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/routine-weekly-update-check.txt",
+   "must_have": [
+    "Runs weekly unless update checks are OFF",
+    "Sends nothing when nothing is new",
+    "Installs only items the owner ticks"
+   ]
+  }
+ ]
+}

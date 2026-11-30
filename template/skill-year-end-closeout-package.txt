@@ -1,0 +1,17 @@
+# Year-end closeout package for the tax preparer
+
+Starts the first business week of January for the prior tax year. No tax advice: the preparer decides treatment; you deliver complete, tied-out records.
+
+1. **Close December** with the financial-statements-package steps (categorize, fix, tie out December statements as each arrives). Keep a checklist of which December statements are still missing and update it as they land.
+2. **Full-year statements** per entity group: P&L, Balance Sheet at 12/31, Cash Flow, monthly trend, and a general ledger / transaction detail export. Same split as the periodic packages.
+3. **Tie-out schedule**: every bank, card, loan and brokerage account at 12/31: book vs statement, difference, explanation. Loans: principal vs interest split from the lender's year-end statement.
+4. **1099s to issue**: list every contractor/vendor paid $600+ by a business entity in the year (excluding card payments and corporations, per the preparer's rules), with total paid and whether a W-9 is on file. Note the January 31 deadline. Draft nothing to vendors unless the owner asks.
+5. **Tax-form tracker**: a workbook listing every form expected for the year (W-2, 1099-INT/DIV/B/R/NEC/MISC/K, K-1s from each partnership investment, 1098, property tax, health coverage forms), who issues it, expected date, received date, and where it's filed. Build the expected list from last year's forms and this year's income sources; mark each received as it arrives in the Finance folder.
+6. **Supporting schedules**: fixed asset additions, owner contributions and distributions per entity, inter-entity balances, vehicle/home office or other items the preparer asked for last year, and estimated tax payments made (date, amount, jurisdiction).
+7. **Open items list**: anything unexplained, missing, or needing owner input, each with what would resolve it.
+8. **Deliver** to the owner's year-end folder (one folder per tax year, files overwritten in place on update). Then, only if the owner asks, prepare an email draft to the preparer for the owner to review and send; never send it yourself.
+9. **Report** to the owner: what's complete, which forms are still outstanding, and the open items.
+
+Every package's cover page and every report to the owner ends with this disclaimer verbatim: "Disclaimer: This bot does not provide tax or legal advice, and it is not a substitute for a licensed tax professional. Review everything it prepares with your own tax preparer or advisor."
+
+Rules: every figure read from the books, statements or filed documents at build time; verify current state before listing anything as outstanding. Last 4 digits only.
