@@ -1,7 +1,7 @@
 {
  "template": "Ledger Pilot",
  "latest_version": 10,
- "template_url": "https://x.ai/bot/s2LyZrRuZtKth5_DHV_T1",
+ "template_url": "https://x.ai/bot/BWbecLzWoNwOoLg7LsBQ5",
  "updated": "2026-12-01",
  "changes": {
   "9": "Weekly automatic update check; safer receipt handling (vendor-site receipt links, optional bot-pays with limits, payment-change scam flags); forwarding rule and books fixes need owner approval.",
