@@ -1,25 +1,25 @@
 {
  "template": "Ledger Pilot",
- "latest_version": 9,
+ "latest_version": 10,
  "template_url": "https://x.ai/bot/s2LyZrRuZtKth5_DHV_T1",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "changes": {
-  "9": "Weekly automatic update check; safer receipt handling (vendor-site receipt links, optional bot-pays with limits, payment-change scam flags); forwarding rule and books fixes need owner approval."
+  "9": "Weekly automatic update check; safer receipt handling (vendor-site receipt links, optional bot-pays with limits, payment-change scam flags); forwarding rule and books fixes need owner approval.",
+  "10": "Event-driven intake and update watch: native Gmail listener, Outlook event_source option, optional Finance event_source alerts, and GitHub Contents API manifest.json watch for automatic updates."
  },
  "items": [
   {
    "type": "skill",
    "name": "tax-bot-getting-started",
-   "version": 9,
-   "what_changed": "Setup wizard: checks and connects accounts, inboxes and folders, builds intake, catalog, statements and year-end routines, shows the disclaimer, and turns on the weekly update check.",
+   "version": 10,
+   "what_changed": "Setup wizard now uses native Gmail listeners, offers Outlook event_source alongside inbox forwarding rules, offers optional Finance event_source alerts, and sets up the GitHub Contents API manifest.json update watch.",
    "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-tax-bot-getting-started.txt",
    "must_have": [
     "Walks the owner step by step through connecting missing connectors, mapping accounts to entities, and picking inboxes and folders from live lists",
-    "Sets up event-driven email intake (inbox forwarding rule to the bot's own inbox plus an email-trigger routine), no polling",
-    "Lets the owner pick monthly or quarterly statements and creates the statements, daily catalog and year-end routines",
-    "Shows the not-tax-or-legal-advice disclaimer and turns on the weekly update check",
-    "Offers a 'bot pays this one' choice per vendor with a payment method and a per-payment dollar limit",
-    "Shows the owner the exact forwarding rule and creates it only after they say yes"
+    "Sets up event-driven email intake: native gmail listener for Gmail mailboxes, and choice of Outlook inbox rule (created only after owner approval) or Outlook event_source for Outlook/Microsoft 365 mailboxes",
+    "Lets the owner pick monthly or quarterly statements and creates the statements, daily catalog (or optional Finance event_source), and year-end routines",
+    "Shows the not-tax-or-legal-advice disclaimer and sets up the automatic update check (preferring GitHub Contents API manifest.json event_source watch with weekly fallback)",
+    "Offers a 'bot pays this one' choice per vendor with a payment method and a per-payment dollar limit"
    ]
   },
   {
@@ -65,13 +65,13 @@
   {
    "type": "skill",
    "name": "ledger-pilot-update-check",
-   "version": 9,
-   "what_changed": "New: checks for Ledger Pilot updates every week and only asks you when something is new; you approve or skip each change. Say \"check for updates\" any time.",
+   "version": 10,
+   "what_changed": "Prefers a GitHub Contents API event_source watch on manifest.json (/json/sha diff) so installed bots wake only when a new version ships, with weekly schedule fallback.",
    "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-ledger-pilot-update-check.txt",
    "must_have": [
     "Compares by what each item does, not exact wording",
     "Remembers skipped items",
-    "Keeps a weekly automatic update check that can be turned off with \"stop update checks\""
+    "Keeps an automatic update check (preferring GitHub Contents API manifest.json event_source watch, falling back to weekly) that can be turned off with \"stop update checks\""
    ]
   },
   {
@@ -103,11 +103,11 @@
    "type": "routine",
    "name": "weekly-update-check",
    "schedule": "0 10 * * 3",
-   "version": 9,
-   "what_changed": "New: weekly automatic update check, silent when nothing is new.",
+   "version": 10,
+   "what_changed": "Automatic update check works with the GitHub Contents API manifest.json event_source trigger or weekly fallback, silent when nothing is new.",
    "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/routine-weekly-update-check.txt",
    "must_have": [
-    "Runs weekly unless update checks are OFF",
+    "Runs automatically unless update checks are OFF",
     "Sends nothing when nothing is new",
     "Installs only items the owner ticks"
    ]
