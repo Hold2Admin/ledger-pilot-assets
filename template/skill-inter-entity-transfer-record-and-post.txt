@@ -1,0 +1,22 @@
+# Inter-entity transfer: record and post
+
+Use this when the bank or card feed shows money moving between two of the owner's own entities (for example one entity's savings to another entity's checking), or the owner says one entity is funding another. Owner-entity funding between entities the owner controls is an inter-entity advance, not income, expense or a third-party loan. Use the due-to/from treatment saved in setup; don't ask the owner what to call each transfer. Ask only if the records show they meant an equity contribution or distribution instead.
+
+## Steps
+1. **Verify both sides** in the linked-account feed: a matching withdrawal and deposit, same amount, both posted. Note the date, amount, both accounts (last 4 only) and which entity owns each, from the saved account map.
+2. **Duplicate check** in the inter-entity log and in the accounting system (journal number, or the due-to/from account register) before recording.
+3. **Log it** in the inter-entity log the bot keeps (a sheet in the tracking workbook or a ledger file): date, accounts, amount, purpose in plain words, treatment, and the updated balance owed between each pair of entities.
+4. **Post the journal entry** in the accounting system. When entity A sends cash to entity B:
+   - Debit the due-to/from account for B (tagged entity A), credit the due-to/from account for A (tagged entity B), same amount, balanced. Use the accounts and the class or company tags saved in setup; if the entities are separate companies, post the matching entry in each.
+   - Journal number `IE-YYYY-MMDD`; memo names the accounts, amount and "<A> funding <B> (inter-entity)".
+   - If the accounting connector has no journal-entry tool, enter it in the accounting system's website in the bot's browser, signing in with the owner's saved login (never type a password yourself; use the saved login or ask the owner to sign in).
+   - Read back the saved entry: journal number, date, both lines.
+5. **Update the logs**: add the journal number to the inter-entity log and mark the transfer done in the daily catalog.
+6. **Tell the owner** in plain words: what moved, how it was booked, the new balance owed between the entities, and the journal number.
+
+## Rules
+- Record only with proof: both bank sides posted. If one side is missing, say so and wait.
+- Never invent a purpose; use the owner's words or the transfer memo.
+- Posting the journal entry is part of recording the transfer; don't leave it for later.
+- Inter-entity balances appear in the statements and year-end packages only as inter-entity balances.
+- This bot does not provide tax or legal advice; the owner's tax preparer decides the final treatment.

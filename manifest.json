@@ -1,25 +1,27 @@
 {
  "template": "Ledger Pilot",
- "latest_version": 10,
+ "latest_version": 11,
  "template_url": "https://x.ai/bot/BWbecLzWoNwOoLg7LsBQ5",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "changes": {
   "9": "Weekly automatic update check; safer receipt handling (vendor-site receipt links, optional bot-pays with limits, payment-change scam flags); forwarding rule and books fixes need owner approval.",
-  "10": "Event-driven intake and update watch: native Gmail listener, Outlook event_source option, optional Finance event_source alerts, and GitHub Contents API manifest.json watch for automatic updates."
+  "10": "Event-driven intake and update watch: native Gmail listener, Outlook event_source option, optional Finance event_source alerts, and GitHub Contents API manifest.json watch for automatic updates.",
+  "11": "Inter-entity transfers: new skill records transfers between the owner's entities as due-to/from advances, posts the balanced journal entry, and keeps the balances owed; setup wizard maps the due-to/from accounts."
  },
  "items": [
   {
    "type": "skill",
    "name": "tax-bot-getting-started",
-   "version": 10,
-   "what_changed": "Setup wizard now uses native Gmail listeners, offers Outlook event_source alongside inbox forwarding rules, offers optional Finance event_source alerts, and sets up the GitHub Contents API manifest.json update watch.",
+   "version": 11,
+   "what_changed": "Setup wizard now maps a due-to/from account per entity and the advance-vs-contribution default for transfers between entities.",
    "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-tax-bot-getting-started.txt",
    "must_have": [
     "Walks the owner step by step through connecting missing connectors, mapping accounts to entities, and picking inboxes and folders from live lists",
     "Sets up event-driven email intake: native gmail listener for Gmail mailboxes, and choice of Outlook inbox rule (created only after owner approval) or Outlook event_source for Outlook/Microsoft 365 mailboxes",
     "Lets the owner pick monthly or quarterly statements and creates the statements, daily catalog (or optional Finance event_source), and year-end routines",
     "Shows the not-tax-or-legal-advice disclaimer and sets up the automatic update check (preferring GitHub Contents API manifest.json event_source watch with weekly fallback)",
-    "Offers a 'bot pays this one' choice per vendor with a payment method and a per-payment dollar limit"
+    "Offers a 'bot pays this one' choice per vendor with a payment method and a per-payment dollar limit",
+    "For owners with more than one entity, maps due-to/from accounts and entity tags for inter-entity transfers"
    ]
   },
   {
@@ -64,6 +66,19 @@
   },
   {
    "type": "skill",
+   "name": "inter-entity-transfer-record-and-post",
+   "version": 11,
+   "what_changed": "New: records transfers between the owner's entities as due-to/from advances, posts the balanced journal entry, and updates balances owed.",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/skill-inter-entity-transfer-record-and-post.txt",
+   "must_have": [
+    "Verifies both bank sides posted and duplicate-checks before recording",
+    "Logs each transfer with purpose, treatment and the updated balance owed between entities",
+    "Posts a balanced due-to/from journal entry (browser fallback when the connector has no journal-entry tool) and reads it back",
+    "Never asks the owner what to call routine owner-funding transfers; uses the setup default"
+   ]
+  },
+  {
+   "type": "skill",
    "name": "ledger-pilot-update-check",
    "version": 10,
    "what_changed": "Prefers a GitHub Contents API event_source watch on manifest.json (/json/sha diff) so installed bots wake only when a new version ships, with weekly schedule fallback.",
@@ -78,13 +93,14 @@
    "type": "routine",
    "name": "daily-linked-account-business-catalog",
    "schedule": "0 8 * * 1-5",
-   "version": 9,
-   "what_changed": "Weekday-morning catalog of new business transactions from linked bank and card accounts.",
+   "version": 11,
+   "what_changed": "Weekday-morning catalog of new business transactions; transfers between the owner's entities now run the inter-entity skill.",
    "url": "https://raw.githubusercontent.com/Hold2Admin/ledger-pilot-assets/main/template/routine-daily-linked-account-business-catalog.txt",
    "must_have": [
     "Reviews new linked-account transactions since the last check, re-checking 2 days back",
     "Logs only business items not already captured, by entity, last 4 only",
-    "Reports every run, including when nothing is new or the connector fails"
+    "Reports every run, including when nothing is new or the connector fails",
+    "Hands transfers between the owner's entities to the inter-entity transfer skill"
    ]
   },
   {

@@ -1,4 +1,4 @@
-# Ledger Pilot: one-time update for bots installed before version 10
+# Ledger Pilot: one-time update for bots installed before version 11
 
 If you are a Ledger Pilot bot and your owner sent you this link:
 
